@@ -1,0 +1,5 @@
+Bayer;101;Aspirina 500mg;3.50;120;2027-08-15
+Pfizer;102;Lipitor 20mg;18.75;45;2027-11-30
+Bagó;103;Tafirol Forte 1g;5.20;80;2028-02-10
+Sanofi;104;Buscapina Compositum;7.90;60;2027-05-22
+Genfar;105;Amoxicilina 500mg;4.15;200;2027-09-01

@@ -1,0 +1,41 @@
+package jul.infraestructura;
+
+import jul.dominio.Cliente;
+
+import java.util.List;
+import java.util.ArrayList;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class ClienteRepositorioTXT {
+
+    public List<Cliente> obtenerClientes(String nombreArchivo) {
+
+        List<Cliente> clientes = new ArrayList<>();
+
+        try {
+
+            List<String> contenido = Files.readAllLines(Path.of(nombreArchivo));
+
+            for (String fila : contenido) {
+
+                String[] datos = fila.split(";");
+
+                Cliente cliente = new Cliente(
+                    datos[0],
+                    datos[1],
+                    datos[2],
+                    datos[3],
+                    datos[4]
+                );
+
+                clientes.add(cliente);
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error al leer clientes: " + e.getMessage());
+        }
+
+        return clientes;
+    }
+}

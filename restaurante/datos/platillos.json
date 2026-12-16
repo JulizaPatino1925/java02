@@ -1,0 +1,23 @@
+[
+    {
+        "idPlatillo": "P001",
+        "nombre": "Ceviche",
+        "descripcion": "Ceviche de camaron",
+        "precio": 8.50,
+        "disponible": true
+    },
+    {
+        "idPlatillo": "P002",
+        "nombre": "Seco de pollo",
+        "descripcion": "Pollo con arroz y maduro",
+        "precio": 6.75,
+        "disponible": true
+    },
+    {
+        "idPlatillo": "P003",
+        "nombre": "Llapingachos",
+        "descripcion": "Tortillas de papa con chorizo y huevo",
+        "precio": 7.00,
+        "disponible": true
+    }
+]

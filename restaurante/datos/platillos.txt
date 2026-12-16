@@ -1,0 +1,3 @@
+P001;Ceviche;Ceviche de camaron;8.50;true
+P002;Seco de pollo;Pollo con arroz y maduro;6.75;true
+P003;Llapingachos;Tortillas de papa con chorizo y huevo;7.00;true

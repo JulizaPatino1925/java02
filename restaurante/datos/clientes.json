@@ -1,0 +1,23 @@
+[
+    {
+        "cedula": "1723456789",
+        "nombre": "Julio Perez",
+        "telefono": "0991234567",
+        "direccion": "Quito",
+        "email": "julio@gmail.com"
+    },
+    {
+        "cedula": "1723456790",
+        "nombre": "Maria Lopez",
+        "telefono": "0987654321",
+        "direccion": "Guayaquil",
+        "email": "maria@gmail.com"
+    },
+    {
+        "cedula": "1723456791",
+        "nombre": "Carlos Mora",
+        "telefono": "0971234567",
+        "direccion": "Ambato",
+        "email": "carlos@gmail.com"
+    }
+]

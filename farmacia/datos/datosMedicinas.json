@@ -1,0 +1,42 @@
+[
+  {
+    "laboratorio": "Bayer",
+    "id": 101,
+    "nombre": "Aspirina 500mg",
+    "precio": 4.50,
+    "stock": 120,
+    "fechavencimiento": "2027-08-15"
+  },
+  {
+    "laboratorio": "Pfizer",
+    "id": 102,
+    "nombre": "Lipitor 20mg",
+    "precio": 18.75,
+    "stock": 45,
+    "fechavencimiento": "2028-01-30"
+  },
+  {
+    "laboratorio": "Bagó",
+    "id": 103,
+    "nombre": "Tafirol Forte 1g",
+    "precio": 6.20,
+    "stock": 85,
+    "fechavencimiento": "2027-05-10"
+  },
+  {
+    "laboratorio": "Sanofi",
+    "id": 104,
+    "nombre": "Buscapina Compositum",
+    "precio": 8.90,
+    "stock": 60,
+    "fechavencimiento": "2027-11-22"
+  },
+  {
+    "laboratorio": "Genfar",
+    "id": 105,
+    "nombre": "Amoxicilina 500mg",
+    "precio": 5.40,
+    "stock": 150,
+    "fechavencimiento": "2028-03-18"
+  }
+]
