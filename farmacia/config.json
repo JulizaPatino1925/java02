@@ -1,0 +1,6 @@
+{
+    "nombreArchivo": "datos/datosMedicinas.txt",
+    "tipoArchivo": "TXT",
+    "tipoSalida": "Ventana",
+    "plantillaHTML": "formatos/pantallaHTML.txt"
+}

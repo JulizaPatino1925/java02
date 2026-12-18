@@ -10,7 +10,7 @@ import com.google.gson.JsonParser;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-public class MedicinaRepositorioJSON {
+public class MedicinaRepositorioJSON implements MedicinaRepositorio {
 
     // Atributos
     private String nombreArchivo;
@@ -21,6 +21,7 @@ public class MedicinaRepositorioJSON {
     }
 
     // Metodos
+    @Override
     public List<Medicina> getAll() {
 
         List<Medicina> lista = new ArrayList<>();

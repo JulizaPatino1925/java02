@@ -1,8 +1,11 @@
+
+
 package jul.presentacion;
+
 import jul.dominio.Medicina;
 import java.util.List;
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
+import java.awt.BorderLayout;
 
 public class MedicinaVentana {
 
@@ -23,6 +26,7 @@ public class MedicinaVentana {
         SwingUtilities.invokeLater(() -> dibujar(lista));
     }
 
+    // Dibuja la ventana y su composición
     private void dibujar(List<Medicina> lista) {
 
         // Creacion de la ventana
@@ -33,38 +37,40 @@ public class MedicinaVentana {
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventana.setLocationRelativeTo(null);
 
-        // Creacion de columnas
-        String[] columnas = {
-            "Laboratorio",
-            "Id",
-            "Nombre",
-            "Precio",
-            "Stock",
-            "Vencimiento"
-        };
+        // Crear la medicina tabla
+        MedicinaTabla tabla = new MedicinaTabla(lista);
 
-        // Configuracion del modelo de datos
-        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+        // Crear el formulario
+        MedicinaFormulario formulario = new MedicinaFormulario();
 
-        for (Medicina medicina : lista) {
+        // Configurar el lienzo de la ventana
+        JPanel panelIzquierdo = new JPanel(new BorderLayout());
 
-            Object[] fila = {
-                medicina.getLaboratorio(),
-                medicina.getId(),
-                medicina.getNombre(),
-                medicina.getPrecio(),
-                medicina.getStock(),
-                medicina.getFechaVencimiento()
-            };
+        panelIzquierdo.add(formulario.getPanel(), BorderLayout.NORTH);
+        panelIzquierdo.setBorder(
+            BorderFactory.createEmptyBorder(20, 20, 20, 20)
+        );
 
-            modelo.addRow(fila);
-        }
+        // Agregar los objetos a la ventana
+        ventana.add(panelIzquierdo, BorderLayout.WEST);
+        ventana.add(tabla.getPanel(), BorderLayout.CENTER);
 
-        // Agregacion de la tabla a la ventana
-        JTable tabla = new JTable(modelo);
-        JScrollPane panel = new JScrollPane(tabla);
+        // Configurar el evento de selección
+        tabla.getTabla().getSelectionModel().addListSelectionListener(
+            e -> {
+                if (!e.getValueIsAdjusting()) {
 
-        ventana.add(panel);
+                    Medicina medicina = tabla.getMedicinaSeleccionada();
+
+                    if (medicina != null) {
+                        formulario.cargarDatos(medicina);
+                    }
+                }
+            }
+        );
+
+        // Mostrar ventana
         ventana.setVisible(true);
     }
-}                                                                                                                     
+}
+                                                                           

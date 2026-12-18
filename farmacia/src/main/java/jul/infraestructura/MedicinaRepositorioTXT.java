@@ -1,4 +1,4 @@
-
+ 
 package jul.infraestructura;
 
 import jul.dominio.Medicina;
@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class MedicinaRepositorioTXT {
+public class MedicinaRepositorioTXT implements MedicinaRepositorio {
 
     // Atributos
     private String nombreArchivo;
@@ -18,6 +18,7 @@ public class MedicinaRepositorioTXT {
     }
 
     // Metodos
+    @Override
     public List<Medicina> getAll() {
 
         List<Medicina> lista = new ArrayList<>();
