@@ -1,3 +1,4 @@
+
 package jul.infraestructura;
 
 import jul.dominio.Platillo;
@@ -7,14 +8,23 @@ import java.util.ArrayList;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class PlatilloRepositorioTXT {
+public class PlatilloRepositorioTXT implements PlatilloRepositorio {
 
-    public List<Platillo> obtenerPlatillos(String nombreArchivo) {
+    // Atributos
+    private String nombreArchivo;
+
+    // Constructor
+    public PlatilloRepositorioTXT(String nombreArchivo) {
+        this.nombreArchivo = nombreArchivo;
+    }
+
+    // Métodos
+    @Override
+    public List<Platillo> getAll() {
 
         List<Platillo> platillos = new ArrayList<>();
 
         try {
-
             List<String> contenido = Files.readAllLines(Path.of(nombreArchivo));
 
             for (String fila : contenido) {
@@ -33,7 +43,6 @@ public class PlatilloRepositorioTXT {
             }
 
         } catch (Exception e) {
-
             System.out.println("Error al leer platillos: " + e.getMessage());
         }
 

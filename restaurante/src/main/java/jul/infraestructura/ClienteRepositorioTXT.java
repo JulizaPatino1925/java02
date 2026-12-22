@@ -1,3 +1,4 @@
+
 package jul.infraestructura;
 
 import jul.dominio.Cliente;
@@ -7,9 +8,19 @@ import java.util.ArrayList;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class ClienteRepositorioTXT {
+public class ClienteRepositorioTXT implements ClienteRepositorio {
 
-    public List<Cliente> obtenerClientes(String nombreArchivo) {
+    // Atributos
+    private String nombreArchivo;
+
+    // Constructor
+    public ClienteRepositorioTXT(String nombreArchivo) {
+        this.nombreArchivo = nombreArchivo;
+    }
+
+    // Métodos
+    @Override
+    public List<Cliente> getAll() {
 
         List<Cliente> clientes = new ArrayList<>();
 

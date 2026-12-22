@@ -1,9 +1,10 @@
+
 package jul.presentacion;
 
 import jul.dominio.Cliente;
 import java.util.List;
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
+import java.awt.BorderLayout;
 
 public class ClienteVentana {
 
@@ -32,33 +33,33 @@ public class ClienteVentana {
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventana.setLocationRelativeTo(null);
 
-        String[] columnas = {
-            "Cedula",
-            "Nombre",
-            "Telefono",
-            "Direccion",
-            "Email"
-        };
+        ClienteTabla tabla = new ClienteTabla(lista);
+        ClienteFormulario formulario = new ClienteFormulario();
 
-        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+        JPanel panelIzquierdo = new JPanel(new BorderLayout());
 
-        for (Cliente cliente : lista) {
+        panelIzquierdo.add(formulario.getPanel(), BorderLayout.NORTH);
 
-            Object[] fila = {
-                cliente.getCedula(),
-                cliente.getNombre(),
-                cliente.getTelefono(),
-                cliente.getDireccion(),
-                cliente.getEmail()
-            };
+        panelIzquierdo.setBorder(
+            BorderFactory.createEmptyBorder(20, 20, 20, 20)
+        );
 
-            modelo.addRow(fila);
-        }
+        ventana.add(panelIzquierdo, BorderLayout.WEST);
+        ventana.add(tabla.getPanel(), BorderLayout.CENTER);
 
-        JTable tabla = new JTable(modelo);
-        JScrollPane panel = new JScrollPane(tabla);
+        tabla.getTabla().getSelectionModel().addListSelectionListener(
+            e -> {
+                if (!e.getValueIsAdjusting()) {
 
-        ventana.add(panel);
+                    Cliente cliente = tabla.getClienteSeleccionado();
+
+                    if (cliente != null) {
+                        formulario.cargarDatos(cliente);
+                    }
+                }
+            }
+        );
+
         ventana.setVisible(true);
     }
 }

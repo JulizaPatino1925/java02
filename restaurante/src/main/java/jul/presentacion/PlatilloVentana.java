@@ -1,9 +1,10 @@
+
 package jul.presentacion;
 
 import jul.dominio.Platillo;
 import java.util.List;
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
+import java.awt.BorderLayout;
 
 public class PlatilloVentana {
 
@@ -24,6 +25,7 @@ public class PlatilloVentana {
         SwingUtilities.invokeLater(() -> dibujar(lista));
     }
 
+    // Dibuja la ventana y su composición
     private void dibujar(List<Platillo> lista) {
 
         // Creacion de la ventana
@@ -34,36 +36,41 @@ public class PlatilloVentana {
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventana.setLocationRelativeTo(null);
 
-        // Creacion de columnas
-        String[] columnas = {
-            "Codigo",
-            "Nombre",
-            "Descripcion",
-            "Precio",
-            "Disponible"
-        };
+        // Crear la platillo tabla
+        PlatilloTabla tabla = new PlatilloTabla(lista);
 
-        // Configuracion del modelo de datos
-        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+        // Crear el formulario
+        PlatilloFormulario formulario = new PlatilloFormulario();
 
-        for (Platillo platillo : lista) {
+        // Configurar el lienzo de la ventana
+        JPanel panelIzquierdo = new JPanel(new BorderLayout());
 
-            Object[] fila = {
-                platillo.getIdPlatillo(),
-                platillo.getNombre(),
-                platillo.getDescripcion(),
-                platillo.getPrecio(),
-                platillo.getDisponible()
-            };
+        panelIzquierdo.add(formulario.getPanel(), BorderLayout.NORTH);
+        panelIzquierdo.setBorder(
+            BorderFactory.createEmptyBorder(20, 20, 20, 20)
+        );
 
-            modelo.addRow(fila);
-        }
+        // Agregar los objetos a la ventana
+        ventana.add(panelIzquierdo, BorderLayout.WEST);
+        ventana.add(tabla.getPanel(), BorderLayout.CENTER);
 
-        // Agregacion de la tabla a la ventana
-        JTable tabla = new JTable(modelo);
-        JScrollPane panel = new JScrollPane(tabla);
+        // Configurar el evento de selección
+        tabla.getTabla().getSelectionModel().addListSelectionListener(
+            e -> {
+                if (!e.getValueIsAdjusting()) {
 
-        ventana.add(panel);
+                    Platillo platillo = tabla.getPlatilloSeleccionado();
+
+                    if (platillo != null) {
+                        formulario.cargarDatos(platillo);
+                    }
+                }
+            }
+        );
+
+        // Mostrar ventana
         ventana.setVisible(true);
     }
 }
+
+

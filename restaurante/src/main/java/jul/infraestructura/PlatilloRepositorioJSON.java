@@ -1,3 +1,4 @@
+
 package jul.infraestructura;
 
 import jul.dominio.Platillo;
@@ -9,12 +10,21 @@ import java.io.FileReader;
 import java.lang.reflect.Type;
 import java.util.List;
 
-public class PlatilloRepositorioJSON {
+public class PlatilloRepositorioJSON implements PlatilloRepositorio {
 
-    public List<Platillo> obtenerPlatillos(String nombreArchivo) {
+    // Atributos
+    private String nombreArchivo;
+
+    // Constructor
+    public PlatilloRepositorioJSON(String nombreArchivo) {
+        this.nombreArchivo = nombreArchivo;
+    }
+
+    // Métodos
+    @Override
+    public List<Platillo> getAll() {
 
         try {
-
             Gson gson = new Gson();
 
             Type tipoLista = new TypeToken<List<Platillo>>(){}.getType();
@@ -28,9 +38,7 @@ public class PlatilloRepositorioJSON {
             return platillos;
 
         } catch (Exception e) {
-
             System.out.println("Error al leer platillos: " + e.getMessage());
-
             return null;
         }
     }

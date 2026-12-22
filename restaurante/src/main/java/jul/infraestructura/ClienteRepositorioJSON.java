@@ -9,9 +9,21 @@ import java.io.FileReader;
 import java.lang.reflect.Type;
 import java.util.List;
 
-public class ClienteRepositorioJSON {
+public class ClienteRepositorioJSON implements ClienteRepositorio {
 
-    public List<Cliente> obtenerClientes(String nombreArchivo) {
+  // Atributos
+    private String nombreArchivo;
+
+    // Constructor
+    public ClienteRepositorioJSON(String nombreArchivo) {
+        this.nombreArchivo = nombreArchivo;
+    }
+
+    // Métodos
+    @Override
+    public List<Cliente> getAll() {
+     
+    
 
         try {
 

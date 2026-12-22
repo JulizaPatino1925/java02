@@ -1,0 +1,8 @@
+{
+    "archivoClientes": "datos/clientes.txt",
+    "archivoPlatillos": "datos/platillos.txt",
+    "tipoArchivo": "DB",
+    "DBUrl": "jdbc:mysql://localhost:3309/restaurantedb",
+    "DBUser": "admin",
+    "DBPassword": "admin"
+}
