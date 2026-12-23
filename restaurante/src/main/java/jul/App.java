@@ -22,9 +22,7 @@ public class App {
         List<Platillo> lista = repo.getAll();
 
         // Mostrar ventana
-        PlatilloVentana ventana = new PlatilloVentana(
-            "Tabla de Platillos", 800, 600
-        );
+        PlatilloVentana ventana = new PlatilloVentana(repo,"Tabla de Platillos", 800, 600);
 
         ventana.show(lista);
     }

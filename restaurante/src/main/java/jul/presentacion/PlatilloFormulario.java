@@ -14,6 +14,7 @@ public class PlatilloFormulario {
     private JTextField txtDescripcion;
     private JTextField txtPrecio;
     private JTextField txtDisponible;
+    private JButton btnGrabar;
 
     // Constructor
     public PlatilloFormulario() {
@@ -44,14 +45,16 @@ public class PlatilloFormulario {
         this.panel.add(this.txtDisponible);
 
         // Botones
-        this.panel.add(new JButton("Grabar"));
-        this.panel.add(new JButton("Borrar"));
+       this.btnGrabar = new JButton("Grabar");
+       JButton btnBorrar = new JButton("Borrar");
+
+this.panel.add(this.btnGrabar);
+this.panel.add(btnBorrar);
     }
 
     // Metodo get
-    public JPanel getPanel() {
-        return this.panel;
-    }
+    public JPanel getPanel() {return this.panel;}
+  public JButton getBotonGrabar() {return this.btnGrabar;}
 
     // Cargar datos del platillo
     public void cargarDatos(Platillo platillo) {
@@ -62,4 +65,18 @@ public class PlatilloFormulario {
         this.txtPrecio.setText(String.valueOf(platillo.getPrecio()));
         this.txtDisponible.setText(String.valueOf(platillo.getDisponible()));
     }
+    // Leer los datos del formulario
+     public Platillo leerDatos() {
+
+    Platillo platillo = new Platillo(
+        this.txtId.getText(),
+        this.txtNombre.getText(),
+        this.txtDescripcion.getText(),
+        Double.parseDouble(this.txtPrecio.getText()),
+        Boolean.parseBoolean(this.txtDisponible.getText())
+    );
+
+    return platillo;
+   }
 }
+

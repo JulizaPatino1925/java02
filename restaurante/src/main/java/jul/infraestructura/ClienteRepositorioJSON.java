@@ -46,4 +46,9 @@ public class ClienteRepositorioJSON implements ClienteRepositorio {
             return null;
         }
     }
+
+       public boolean grabar(Cliente cliente) {
+    // TODO: falta programar la grabación de un platillo en el archivo json
+    return true;
+     }
 }

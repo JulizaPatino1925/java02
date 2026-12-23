@@ -48,4 +48,10 @@ public class PlatilloRepositorioTXT implements PlatilloRepositorio {
 
         return platillos;
     }
+          @Override
+     public boolean grabar(Platillo platillo) {
+    // TODO: falta programar la grabación de un platillo en el archivo txt
+    return true;
+}
+
 }

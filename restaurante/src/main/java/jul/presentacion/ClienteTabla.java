@@ -67,4 +67,28 @@ public class ClienteTabla {
 
         return lista.get(indice);
     }
+	// Actualizar los datos de la tabla
+public void cargarDatos(List<Cliente> lista) {
+
+    this.lista = lista;
+
+    DefaultTableModel modelo =
+        (DefaultTableModel) tabla.getModel();
+
+    modelo.setRowCount(0);
+
+    for (Cliente cliente : lista) {
+
+        Object[] fila = {
+            cliente.getCedula(),
+            cliente.getNombre(),
+            cliente.getTelefono(),
+            cliente.getDireccion(),
+            cliente.getEmail()
+        };
+
+        modelo.addRow(fila);
+    }
+}
+
 }

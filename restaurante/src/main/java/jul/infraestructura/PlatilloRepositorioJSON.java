@@ -42,4 +42,10 @@ public class PlatilloRepositorioJSON implements PlatilloRepositorio {
             return null;
         }
     }
+          @Override
+     public boolean grabar(Platillo platillo) {
+    // TODO: falta programar la grabación de un platillo en el archivo json
+    return true;
+         }
+
 }

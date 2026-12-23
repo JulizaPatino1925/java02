@@ -66,4 +66,31 @@ public class PlatilloTabla {
 
         return this.lista.get(indice);
     }
+   // Actualizar los datos de la tabla
+public void cargarDatos(List<Platillo> lista) {
+
+    this.lista = lista;
+
+    DefaultTableModel modelo =
+        (DefaultTableModel) this.tabla.getModel();
+
+    modelo.setRowCount(0);
+
+    for (Platillo platillo : lista) {
+
+        Object[] fila = {
+            platillo.getIdPlatillo(),
+            platillo.getNombre(),
+            platillo.getDescripcion(),
+            platillo.getPrecio(),
+            platillo.getDisponible()
+        };
+
+        modelo.addRow(fila);
+    }
 }
+
+
+}
+
+

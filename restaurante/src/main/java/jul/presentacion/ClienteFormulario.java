@@ -1,4 +1,3 @@
-
 package jul.presentacion;
 
 import jul.dominio.Cliente;
@@ -14,6 +13,7 @@ public class ClienteFormulario {
     private JTextField txtTelefono;
     private JTextField txtDireccion;
     private JTextField txtEmail;
+    private JButton btnGrabar;
 
     // Constructor
     public ClienteFormulario() {
@@ -30,7 +30,7 @@ public class ClienteFormulario {
         this.txtDireccion = new JTextField(12);
         this.txtEmail = new JTextField(12);
 
-        JButton btnGrabar = new JButton("Grabar");
+        this.btnGrabar = new JButton("Grabar");
         JButton btnBorrar = new JButton("Borrar");
 
         this.panel = new JPanel(new GridLayout(0, 2, 5, 5));
@@ -59,6 +59,10 @@ public class ClienteFormulario {
         return panel;
     }
 
+    public JButton getBotonGrabar() {
+        return this.btnGrabar;
+    }
+
     // Cargar datos del cliente
     public void cargarDatos(Cliente cliente) {
 
@@ -67,5 +71,19 @@ public class ClienteFormulario {
         this.txtTelefono.setText(cliente.getTelefono());
         this.txtDireccion.setText(cliente.getDireccion());
         this.txtEmail.setText(cliente.getEmail());
+    }
+
+    // Leer datos del formulario
+    public Cliente leerDatos() {
+
+        Cliente cliente = new Cliente(
+            this.txtCedula.getText(),
+            this.txtNombre.getText(),
+            this.txtTelefono.getText(),
+            this.txtDireccion.getText(),
+            this.txtEmail.getText()
+        );
+
+        return cliente;
     }
 }

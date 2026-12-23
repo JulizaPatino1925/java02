@@ -3,7 +3,7 @@ package jul.infraestructura;
 
 import jul.dominio.Cliente;
 import jul.dominio.Configuracion;
-
+import java.sql.PreparedStatement;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
@@ -59,5 +59,41 @@ public class ClienteRepositorioDB implements ClienteRepositorio {
         }
 
         return lista;
+    
+
+}
+
+     // Insertar un cliente
+       @Override
+      public boolean grabar(Cliente cliente) {
+
+    String sql = "INSERT INTO cliente "
+        + "(cedula, nombre, telefono, direccion, email) "
+        + "VALUES (?, ?, ?, ?, ?)";
+
+    try (
+        Connection con = DriverManager.getConnection(
+            DBUrl, DBUser, DBPassword
+        );
+        PreparedStatement stmt = con.prepareStatement(sql)
+    ) {
+
+        stmt.setString(1, cliente.getCedula());
+        stmt.setString(2, cliente.getNombre());
+        stmt.setString(3, cliente.getTelefono());
+        stmt.setString(4, cliente.getDireccion());
+        stmt.setString(5, cliente.getEmail());
+
+        int filas = stmt.executeUpdate();
+
+        return filas > 0;
+
+    } catch (Exception e) {
+        throw new RuntimeException(
+            "Error al insertar cliente en MySQL: " + e.getMessage(), e
+        );
     }
+}
+
+
 }
